@@ -34,6 +34,25 @@ test_that("export_TextGridCollection works correctly", {
                                            targetDir = file.path(path2testData, "tgCol"), 
                                            attributeDefinitionNames = "badName"), 
                  verbose = FALSE)
+    # non-matching bundlePattern / sessionPattern
+    expect_error(export_TextGridCollection(ae, 
+                                           targetDir = file.path(path2testData, "tgCol"), 
+                                           bundlePattern = "non_existing_bundle", 
+                                           verbose = FALSE),
+                 regexp = "No bundles found")
+    expect_false(dir.exists(file.path(path2testData, "tgCol")))
+    expect_error(export_TextGridCollection(ae, 
+                                           targetDir = file.path(path2testData, "tgCol"), 
+                                           bundlePattern = "non_existing_bundle", 
+                                           verbose = TRUE),
+                 regexp = "No bundles found")
+    expect_false(dir.exists(file.path(path2testData, "tgCol")))
+    expect_error(export_TextGridCollection(ae, 
+                                           targetDir = file.path(path2testData, "tgCol"), 
+                                           sessionPattern = "non_existing_session", 
+                                           verbose = FALSE),
+                 regexp = "No bundles found")
+    expect_false(dir.exists(file.path(path2testData, "tgCol")))
   })
   
   test_that("exporting every level works", {

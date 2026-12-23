@@ -69,6 +69,14 @@ export_TextGridCollection <- function(emuDBhandle,
     allAttrNames = attributeDefinitionNames
   }
   
+  # extract rel. bundles
+  bndls = list_bundles(emuDBhandle)
+  bndls = bndls[grepl(sessionPattern, bndls$session) & grepl(bundlePattern, bndls$name),]
+  if(nrow(bndls) == 0){
+    stop("No bundles found that match sessionPattern '", sessionPattern,
+         "' and bundlePattern '", bundlePattern, "'!")
+  }
+  
   # create target dir
   if(!dir.exists(targetDir)){
     if(verbose){
@@ -104,10 +112,6 @@ export_TextGridCollection <- function(emuDBhandle,
   # convert times to seconds
   slAll$start = slAll$start / 1000
   slAll$end = slAll$end / 1000
-  
-  # extract rel.  bundles
-  bndls = list_bundles(emuDBhandle)
-  bndls = bndls[grepl(sessionPattern, bndls$session) & grepl(bundlePattern, bndls$name),]
   
   if(verbose){
     cat('\n  INFO: exporting', nrow(bndls), 'bundles\n')
